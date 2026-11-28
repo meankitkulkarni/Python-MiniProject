@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Canteen</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #20252b;
+      --muted: #707780;
+      --line: #e8eaed;
+      --brand: #2563eb;
+      --brand-soft: #f2f6ff;
+      --danger: #c43d3d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    header {
+      max-width: 1080px;
+      height: 76px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+    h1 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+    }
+    nav {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 24px 0;
+      display: flex;
+      gap: 20px;
+    }
+    nav button {
+      padding: 9px 2px 12px;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 650;
+    }
+    nav button.on {
+      color: var(--brand);
+      border-bottom-color: var(--brand);
+    }
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 24px 48px;
+    }
+    section { display: none; }
+    section.on { display: block; }
+    h2 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      letter-spacing: -0.03em;
+    }
+    h3 { margin-top: 0; }
+    .help {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .card {
+      margin-bottom: 10px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    button.b {
+      min-height: 38px;
+      padding: 8px 14px;
+      border: 1px solid var(--brand);
+      border-radius: 7px;
+      background: var(--brand);
+      color: #ffffff;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 650;
+    }
+    button.g { border-color: #2f7d5b; background: #2f7d5b; }
+    button.r { border-color: var(--danger); background: var(--danger); }
+    button.l { border-color: var(--line); background: #ffffff; color: var(--text); }
+    input {
+      height: 38px;
+      padding: 8px 10px;
+      border: 1px solid #dfe3e8;
+      border-radius: 7px;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px var(--brand-soft);
+    }
+    input[type="number"] { width: 72px; }
+    .muted { color: var(--muted); }
+    .tag {
+      margin-left: 6px;
+      padding: 3px 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #f8f9fa;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .msg {
+      display: none;
+      margin-bottom: 14px;
+      padding: 11px 13px;
+      border-radius: 7px;
+      font-size: 14px;
+    }
+    .msg.ok { display: block; border: 1px solid #dce8df; background: #f5faf7; color: #36634a; }
+    .msg.err { display: block; border: 1px solid #eed9d9; background: #fff7f7; color: #913737; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 12px 8px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+    }
+    th {
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+    tr:last-child td { border-bottom: 0; }
+    .toolbar {
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+    }
+    .form-inline {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .cart-bar {
+      position: sticky;
+      bottom: 12px;
+    }
+    @media (max-width: 700px) {
+      header { height: 64px; }
+      nav { gap: 14px; overflow-x: auto; }
+      nav button { white-space: nowrap; }
+      main { padding: 22px 16px 36px; }
+      .form-inline { width: 100%; flex-wrap: wrap; }
+      .form-inline input { flex: 1; min-width: 140px; }
+      .cart-bar .row > div:last-child { width: 100%; }
+      .cart-bar .form-inline input,
+      .cart-bar .form-inline button { width: 100%; }
+      .table-wrap { overflow-x: auto; }
+      table { min-width: 620px; }
+    }
+  </style>
+</head>
+<body>
+  <header><h1>Smart Canteen</h1></header>
+  <nav>
+    <button id="t-order" class="on">Place order</button>
+    <button id="t-orders">Track orders</button>
+    <button id="t-menu">Manage menu</button>
+  </nav>
+  <main>
+    <div id="msg" class="msg"></div>
+
+    <section id="s-order" class="on">
+      <h2>Choose items</h2>
+      <p class="help">Select quantities and place your order.</p>
+      <div id="menu-list"></div>
+      <div class="card cart-bar">
+        <div class="row">
+          <div>
+            <div>Items in cart: <b id="cart-count">0</b></div>
+            <div>Subtotal: <b>₹<span id="cart-sub">0.00</span></b></div>
+          </div>
+          <div class="form-inline">
+            <input id="cust" placeholder="Name (optional)">
+            <button class="b g" id="place">Place order</button>
+          </div>
+        </div>
+      </div>
+      <div id="receipt"></div>
+    </section>
+
+    <section id="s-orders">
+      <div class="toolbar">
+        <div><h2>Orders</h2><p class="help">View and update current orders.</p></div>
+        <button class="b l" id="refresh">Refresh</button>
+      </div>
+      <div id="orders-list"></div>
+    </section>
+
+    <section id="s-menu">
+      <h2>Menu</h2>
+      <p class="help">Add items, update availability, or remove entries.</p>
+      <div class="card">
+        <div class="form-inline">
+          <input id="n-name" placeholder="Item name">
+          <input id="n-price" type="number" step="0.01" min="0" placeholder="Price">
+          <button class="b g" id="add">Add item</button>
+        </div>
+      </div>
+      <div class="card table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Name</th><th>Price</th><th>In stock</th><th></th></tr></thead>
+          <tbody id="menu-table"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script>
+// Short DOM and formatting helpers used throughout the browser application.
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>Number(n).toFixed(2);
+let menu=[],cart={};
+// Map each order status to the status actions that the UI may offer.
+const NEXT={placed:['preparing','cancelled'],preparing:['ready','cancelled'],ready:['completed'],completed:[],cancelled:[]};
+
+// Display success or error feedback for a short period.
+function say(text,ok=true){const m=$('msg');m.textContent=text;m.className='msg '+(ok?'ok':'err');clearTimeout(say.t);say.t=setTimeout(()=>m.className='msg',6000)}
+// Send an API request and turn HTTP validation errors into readable exceptions.
+async function api(path,opt={}){
+  const r=await fetch(path,{headers:{'content-type':'application/json'},...opt});
+  if(r.status===204)return null;
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok){const det=d.detail;throw new Error(Array.isArray(det)?det.map(e=>e.loc.slice(1).join('.')+': '+e.msg).join('; '):(det||'Request failed ('+r.status+')'))}
+  return d
+}
+// Wrap async event actions so unexpected API errors are shown in the UI.
+const run=fn=>async(...a)=>{try{await fn(...a)}catch(e){say(e.message,false)}};
+
+// Switch between order, tracking, and menu sections.
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button,section').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  $('s-'+b.id.slice(2)).classList.add('on');
+  if(b.id==='t-orders')loadOrders();
+  if(b.id==='t-menu'||b.id==='t-order')loadMenu();
+});
+
+// Load menu data, then render both the customer list and management table.
+const loadMenu=run(async()=>{menu=await api('/menu');drawMenu();drawTable()});
+// Render selectable menu items and unavailable-item states.
+function drawMenu(){
+  $('menu-list').innerHTML=menu.map(i=>`
+    <div class="card row">
+      <div><b>${esc(i.name)}</b> <span class="muted">₹${money(i.price)}</span>${i.available?'':' <span class="tag">Unavailable</span>'}</div>
+      <div><input type="number" min="0" max="100" value="${cart[i.item_id]||0}" data-id="${i.item_id}" ${i.available?'':'disabled'} aria-label="Quantity for ${esc(i.name)}"></div>
+    </div>`).join('')||'<div class="card"><p class="muted">No menu items yet.</p></div>';
+  document.querySelectorAll('#menu-list input').forEach(inp=>inp.oninput=()=>{
+    const q=parseInt(inp.value)||0;
+    if(q>0)cart[inp.dataset.id]=q;else delete cart[inp.dataset.id];
+    sum();
+  });
+  sum();
+}
+// Recalculate the cart item count and subtotal from current quantities.
+function sum(){
+  let c=0,s=0;
+  for(const [id,q] of Object.entries(cart)){const it=menu.find(m=>m.item_id==id);if(it){c+=q;s+=q*it.price}}
+  $('cart-count').textContent=c;$('cart-sub').textContent=money(s);
+}
+
+// Create an order, retrieve its bill, and display the receipt.
+$('place').onclick=run(async()=>{
+  const items=Object.entries(cart).map(([id,q])=>({item_id:+id,quantity:q}));
+  if(!items.length)throw new Error('Choose at least one item first.');
+  const body={items};
+  const n=$('cust').value.trim();
+  if(n)body.customer_name=n;
+  const o=await api('/orders',{method:'POST',body:JSON.stringify(body)});
+  const b=await api('/orders/'+o.order_id+'/bill');
+  cart={};$('cust').value='';drawMenu();
+  $('receipt').innerHTML=`<div class="card"><h3>Bill for order #${b.order_id}</h3><table>
+    ${b.items.map(l=>`<tr><td>${esc(l.name)} × ${l.quantity}</td><td>₹${money(l.line_total)}</td></tr>`).join('')}
+    <tr><td>Subtotal</td><td>₹${money(b.subtotal)}</td></tr>
+    <tr><td>Discount</td><td>₹${money(b.discount)}</td></tr>
+    <tr><td>Tax</td><td>₹${money(b.tax)}</td></tr>
+    <tr><td><b>Total</b></td><td><b>₹${money(b.total)}</b></td></tr>
+  </table><p class="muted">${esc(b.payment_status)}</p></div>`;
+  say('Order #'+o.order_id+' placed.');
+});
+
+// Load newest-first order records and their available status actions.
+const loadOrders=run(async()=>{
+  const list=(await api('/orders')).reverse();
+  $('orders-list').innerHTML=list.map(o=>`
+    <div class="card">
+      <div class="row">
+        <div>
+          <b>Order #${o.order_id}</b>${o.customer_name?' · '+esc(o.customer_name):''}
+          <span class="tag">${o.status}</span>
+          <div class="muted" style="font-size:12px">${esc(o.created_at)} · ₹${money(o.total)}</div>
+          <div style="font-size:14px;margin-top:5px">${o.items.map(l=>esc(l.name)+' × '+l.quantity).join(', ')}</div>
+        </div>
+        <div>${NEXT[o.status].map(s=>`<button class="b ${s==='cancelled'?'r':'g'}" data-o="${o.order_id}" data-s="${s}">${s}</button>`).join(' ')}</div>
+      </div>
+    </div>`).join('')||'<div class="card"><p class="muted">No orders yet.</p></div>';
+  document.querySelectorAll('#orders-list button').forEach(b=>b.onclick=run(async()=>{
+    await api(`/orders/${b.dataset.o}/status`,{method:'PATCH',body:JSON.stringify({status:b.dataset.s})});
+    say(`Order #${b.dataset.o} is now ${b.dataset.s}.`);
+    loadOrders();
+  }));
+});
+$('refresh').onclick=loadOrders;
+
+// Render menu rows with availability toggles and delete controls.
+function drawTable(){
+  $('menu-table').innerHTML=menu.map(i=>`
+    <tr>
+      <td>${i.item_id}</td><td>${esc(i.name)}</td><td>₹${money(i.price)}</td>
+      <td><input type="checkbox" ${i.available?'checked':''} data-tog="${i.item_id}" aria-label="Availability for ${esc(i.name)}"></td>
+      <td><button class="b r" data-del="${i.item_id}">Delete</button></td>
+    </tr>`).join('');
+  // Update availability immediately when a menu stock checkbox changes.
+  document.querySelectorAll('[data-tog]').forEach(c=>c.onchange=run(async()=>{
+    await api('/menu/'+c.dataset.tog,{method:'PATCH',body:JSON.stringify({available:c.checked})});
+    say('Availability updated.');
+    loadMenu();
+  }));
+  // Confirm deletion, remove the item through the API, and clear it from the cart.
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=run(async()=>{
+    if(!confirm('Delete this item?'))return;
+    await api('/menu/'+b.dataset.del,{method:'DELETE'});
+    delete cart[b.dataset.del];
+    say('Item deleted.');
+    loadMenu();
+  }));
+}
+// Submit a new menu item and refresh both browser menu views.
+$('add').onclick=run(async()=>{
+  await api('/menu',{method:'POST',body:JSON.stringify({name:$('n-name').value,price:parseFloat($('n-price').value)})});
+  $('n-name').value='';$('n-price').value='';
+  say('Item added.');
+  loadMenu();
+});
+loadMenu();
+  </script>
+</body>
+</html>

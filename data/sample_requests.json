@@ -1,0 +1,11 @@
+{
+  "_note": "Sample INPUT bodies for the demo. Paste into /docs (Try it out) or the canteen screen.",
+  "POST /orders (valid, expect 201, total 226.8)": {"customer_name": "Asha", "items": [{"item_id": 4, "quantity": 2}, {"item_id": 3, "quantity": 1}]},
+  "POST /orders (negative quantity, expect 422)": {"items": [{"item_id": 1, "quantity": -2}]},
+  "POST /orders (unavailable item, expect 409)": {"items": [{"item_id": 5, "quantity": 1}]},
+  "POST /orders (unknown item, expect 404)": {"items": [{"item_id": 999, "quantity": 1}]},
+  "POST /menu (valid, expect 201)": {"name": "Lemon Soda", "price": 25.5},
+  "POST /menu (3 decimals, expect 422)": {"name": "Bad Price", "price": 10.999},
+  "PATCH /orders/1/status (valid first move)": {"status": "preparing"},
+  "PATCH /orders/1/status (illegal move from placed, expect 409)": {"status": "completed"}
+}

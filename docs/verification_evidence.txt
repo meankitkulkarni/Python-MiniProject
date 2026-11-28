@@ -1,0 +1,12 @@
+python 3.14.6 | fastapi 0.165.0 | pydantic 2.14.4
+FastAPI has autosave_json: False
+pydantic has PydanticMagicInvoice: False
+pydantic has computed_total: False
+pydantic has computed_field (real): True
+'response_model_autobill' in APIRouter.get params: False
+real response_model_* options: ['response_model', 'response_model_include', 'response_model_exclude', 'response_model_by_alias', 'response_model_exclude_unset', 'response_model_exclude_defaults', 'response_model_exclude_none']
+http.HTTPStatus(209) -> ValueError: 209 is not a valid HTTPStatus
+http.HTTPStatus(201) -> Created
+fastapi.testclient.TestClient exists: True
+PyPI fastapi-jsonvault: HTTP 404
+PyPI control (fastapi): HTTP 200
